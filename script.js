@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // === CONFIG: Google Apps Script Endpoint ===
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzIzwQ7nDsE6NiTEU2TtsCGV5QShvK33ORIuPlLGq7zY_CoMikqWyOp-A-raa-KG_Q9/exec";
+    // === CONFIG: Penyimpanan Buku Tamu Baru (Dicky & Samra) ===
+    // Jika nanti Anda membuat Google Apps Script baru, masukkan URL-nya di bawah ini:
+    const NEW_SCRIPT_URL = ""; 
+    const STORAGE_KEY = "dicky_samra_wishes_2027";
 
     // --- DOM Element Selections ---
     const coverPage = document.getElementById('cover-page');
@@ -114,36 +116,42 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(section);
     });
 
-    // --- RSVP Forms & Google Spreadsheet Interactivity ---
+    // --- Sistem Buku Tamu Baru (Bersih dari data lama) ---
     const rsvpForm = document.getElementById('rsvp-form');
     const wishesList = document.getElementById('wishes-list');
     const wishesLoading = document.getElementById('wishes-loading');
     const submitRsvpBtn = document.getElementById('submit-rsvp-btn');
 
-    async function fetchWishes() {
+    async function loadWishes() {
         if (!wishesList) return;
-        wishesList.innerHTML = '<div class="loading-spinner">Memuat ucapan...</div>';
-        
-        try {
-            const response = await fetch(SCRIPT_URL);
-            if (!response.ok) throw new Error("API Offline.");
-            
-            const data = await response.json();
-            wishesList.innerHTML = '';
+        wishesList.innerHTML = '';
 
-            if (!data || data.length === 0) {
-                wishesList.innerHTML = '<div class="no-wishes-message">Belum ada ucapan masuk.</div>';
-                return;
+        // Jika menggunakan Google Apps Script baru
+        if (NEW_SCRIPT_URL !== "") {
+            wishesList.innerHTML = '<div class="loading-spinner">Memuat ucapan...</div>';
+            try {
+                const response = await fetch(NEW_SCRIPT_URL);
+                const data = await response.json();
+                wishesList.innerHTML = '';
+                if (!data || data.length === 0) {
+                    wishesList.innerHTML = '<div style="text-align:center; color:var(--color-text-muted); font-size:0.85rem; padding:20px;">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</div>';
+                    return;
+                }
+                data.forEach(item => renderWishCard(item));
+            } catch (error) {
+                wishesList.innerHTML = '<div style="text-align:center; color:#c5221f; font-size:0.85rem;">Gagal memuat ucapan.</div>';
             }
-
-            data.forEach(item => {
-                const wish = { name: item.name, status: item.status, message: item.message };
-                renderWishCard(wish);
-            });
-        } catch (error) {
-            console.error("Sinkronisasi daftar ucapan gagal:", error);
-            wishesList.innerHTML = '<div class="no-wishes-message" style="color: #c5221f;">Gagal memuat daftar ucapan.</div>';
+            return;
         }
+
+        // Menggunakan penyimpanan lokal baru (localStorage)
+        const savedWishes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        if (savedWishes.length === 0) {
+            wishesList.innerHTML = '<div style="text-align:center; color:var(--color-text-muted); font-size:0.85rem; padding:20px;">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</div>';
+            return;
+        }
+
+        savedWishes.forEach(wish => renderWishCard(wish));
     }
 
     function renderWishCard(wish) {
@@ -154,7 +162,7 @@ document.addEventListener('DOMContentLoaded', function() {
         wishCard.innerHTML = `
             <div class="sender-info">
                 <p class="sender-name">${escapeHTML(wish.name)}</p>
-                <span class="status-badge ${statusClass}">${wish.status}</span>
+                <span class="status-badge ${statusClass}">${escapeHTML(wish.status)}</span>
             </div>
             <p class="message-text">${escapeHTML(wish.message)}</p>
         `;
@@ -182,36 +190,53 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             submitRsvpBtn.disabled = true;
-            if(wishesLoading) wishesLoading.style.display = 'block';
+            if (wishesLoading) wishesLoading.style.display = 'block';
 
-            const payload = new URLSearchParams();
-            payload.append('name', nameInput);
-            payload.append('status', statusSelect);
-            payload.append('message', messageInput);
+            const newWish = {
+                name: nameInput,
+                status: statusSelect,
+                message: messageInput
+            };
 
-            try {
-                await fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors', 
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: payload.toString()
-                });
+            if (NEW_SCRIPT_URL !== "") {
+                const payload = new URLSearchParams();
+                payload.append('name', nameInput);
+                payload.append('status', statusSelect);
+                payload.append('message', messageInput);
 
-                showToast('Ucapan berhasil dikirim!');
+                try {
+                    await fetch(NEW_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: payload.toString()
+                    });
+                    showToast('Ucapan berhasil dikirim!');
+                    rsvpForm.reset();
+                    setTimeout(loadWishes, 1000);
+                } catch (error) {
+                    showToast('Gagal mengirim ucapan.', 'error');
+                } finally {
+                    submitRsvpBtn.disabled = false;
+                    if (wishesLoading) wishesLoading.style.display = 'none';
+                }
+            } else {
+                // Simpan ke daftar ucapan baru secara instan
+                const existingWishes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+                existingWishes.unshift(newWish); // Ucapan terbaru muncul paling atas
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(existingWishes));
+
+                showToast('Terima kasih! Ucapan dan doa restu Anda telah terkirim.');
                 rsvpForm.reset();
-                setTimeout(async () => { await fetchWishes(); }, 1000);
+                loadWishes();
 
-            } catch (error) {
-                console.error("Gagal mengunggah data:", error);
-                showToast('Koneksi bermasalah. Gagal mengirim ucapan.', 'error');
-            } finally {
                 submitRsvpBtn.disabled = false;
-                if(wishesLoading) wishesLoading.style.display = 'none';
+                if (wishesLoading) wishesLoading.style.display = 'none';
             }
         });
     }
 
-    fetchWishes();
+    loadWishes();
 
     // --- Toast & Clipboard Mechanism ---
     const toast = document.getElementById('toast-notification');
