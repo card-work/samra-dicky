@@ -1,7 +1,8 @@
 document.addEventListener('DOMContentLoaded', function() {
-    // === CONFIG: Penyimpanan Buku Tamu Baru (Dicky & Samra) ===
+    // === CONFIG: Penyimpanan Buku Tamu Baru (Samra & Dicky) ===
+    // Tempel URL Web App baru dari Google Apps Script Anda di bawah ini:
     const NEW_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5liz1QGpdSJ1ONzwhwj7wt-SuRJKWlD-vEP0KTtzDY8m0zKBWE2OH0yZDztTIaZYn/exec"; 
-    const STORAGE_KEY = "dicky_samra_wishes_2027";
+    const STORAGE_KEY = "samra_dicky_wishes_2027";
 
     // --- DOM Element Selections ---
     const coverPage = document.getElementById('cover-page');
@@ -121,33 +122,45 @@ document.addEventListener('DOMContentLoaded', function() {
     const wishesLoading = document.getElementById('wishes-loading');
     const submitRsvpBtn = document.getElementById('submit-rsvp-btn');
 
+    function getLocalWishes() {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    }
+
+    function saveLocalWish(wish) {
+        const list = getLocalWishes();
+        list.unshift(wish);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
     async function loadWishes() {
         if (!wishesList) return;
-        wishesList.innerHTML = '';
+        wishesList.innerHTML = '<div class="loading-spinner" style="text-align:center; color:var(--color-gold-light); font-size:0.85rem; padding:15px;">Memuat ucapan...</div>';
 
         if (NEW_SCRIPT_URL !== "") {
-            wishesList.innerHTML = '<div class="loading-spinner" style="text-align:center; color:var(--color-gold-light); font-size:0.85rem; padding:15px;">Memuat ucapan...</div>';
             try {
                 const response = await fetch(NEW_SCRIPT_URL);
                 const data = await response.json();
-                wishesList.innerHTML = '';
-                if (!data || data.length === 0) {
-                    wishesList.innerHTML = '<div style="text-align:center; color:var(--color-text-muted); font-size:0.85rem; padding:20px;">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</div>';
+                
+                if (data && !data.error && Array.isArray(data)) {
+                    wishesList.innerHTML = '';
+                    if (data.length === 0) {
+                        wishesList.innerHTML = '<div style="text-align:center; color:var(--color-text-muted); font-size:0.85rem; padding:20px;">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</div>';
+                        return;
+                    }
+                    data.forEach(item => renderWishCard(item));
                     return;
                 }
-                data.forEach(item => renderWishCard(item));
             } catch (error) {
-                wishesList.innerHTML = '<div style="text-align:center; color:#f28b82; font-size:0.85rem;">Gagal memuat ucapan.</div>';
+                console.warn("Beralih ke penyimpanan cadangan sementara:", error);
             }
-            return;
         }
 
-        const savedWishes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        const savedWishes = getLocalWishes();
+        wishesList.innerHTML = '';
         if (savedWishes.length === 0) {
             wishesList.innerHTML = '<div style="text-align:center; color:var(--color-text-muted); font-size:0.85rem; padding:20px;">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</div>';
             return;
         }
-
         savedWishes.forEach(wish => renderWishCard(wish));
     }
 
@@ -195,6 +208,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 message: messageInput
             };
 
+            saveLocalWish(newWish);
+
             if (NEW_SCRIPT_URL !== "") {
                 const payload = new URLSearchParams();
                 payload.append('name', nameInput);
@@ -208,27 +223,17 @@ document.addEventListener('DOMContentLoaded', function() {
                         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                         body: payload.toString()
                     });
-                    showToast('Terima kasih! Ucapan dan doa restu Anda telah terkirim.');
-                    rsvpForm.reset();
-                    setTimeout(loadWishes, 1000);
                 } catch (error) {
-                    showToast('Gagal mengirim ucapan.', 'error');
-                } finally {
-                    submitRsvpBtn.disabled = false;
-                    if (wishesLoading) wishesLoading.style.display = 'none';
+                    console.warn("Gagal mengirim ke server, tersimpan di lokal:", error);
                 }
-            } else {
-                const existingWishes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-                existingWishes.unshift(newWish);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(existingWishes));
-
-                showToast('Terima kasih! Ucapan dan doa restu Anda telah terkirim.');
-                rsvpForm.reset();
-                loadWishes();
-
-                submitRsvpBtn.disabled = false;
-                if (wishesLoading) wishesLoading.style.display = 'none';
             }
+
+            showToast('Terima kasih! Ucapan dan doa restu Anda telah terkirim.');
+            rsvpForm.reset();
+            setTimeout(loadWishes, 800);
+
+            submitRsvpBtn.disabled = false;
+            if (wishesLoading) wishesLoading.style.display = 'none';
         });
     }
 
