@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     // === CONFIG: Penyimpanan Buku Tamu Baru (Dicky & Samra) ===
-    // Jika nanti Anda membuat Google Apps Script baru, masukkan URL-nya di bawah ini:
-    const NEW_SCRIPT_URL = ""; 
+    const NEW_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5liz1QGpdSJ1ONzwhwj7wt-SuRJKWlD-vEP0KTtzDY8m0zKBWE2OH0yZDztTIaZYn/exec"; 
     const STORAGE_KEY = "dicky_samra_wishes_2027";
 
     // --- DOM Element Selections ---
@@ -12,16 +11,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const audio = document.getElementById('background-music');
     const musicControl = document.getElementById('music-control');
     
-    // --- Multilayer Semarak Premium Particle Engine (Emerald & Gold) ---
+    // --- Multilayer Gold & Emerald Particle Engine ---
     const leafContainer = document.getElementById('leaf-container');
     const structures = [
-        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%230a5c36" opacity="0.4"><path d="M17,8C15,10 13,16 18,21C13,20 9,15 11,10C12,7.5 15,5 17,8Z"/></svg>', 
-        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23c5a059" opacity="0.35"><circle cx="12" cy="12" r="6" fill="none" stroke="%23c5a059" stroke-width="1.5"/><circle cx="12" cy="12" r="2"/></svg>', 
-        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23147a4b" opacity="0.28"><path d="M12,2C14,6 20,8 16,12C20,16 14,18 12,22C10,18 4,16 8,12C4,8 10,6 12,2Z"/></svg>' 
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d4af37" opacity="0.55"><path d="M17,8C15,10 13,16 18,21C13,20 9,15 11,10C12,7.5 15,5 17,8Z"/></svg>', 
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23f6e7c1" opacity="0.5"><circle cx="12" cy="12" r="6" fill="none" stroke="%23f6e7c1" stroke-width="1.5"/><circle cx="12" cy="12" r="2"/></svg>', 
+        'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d4af37" opacity="0.45"><path d="M12,2C14,6 20,8 16,12C20,16 14,18 12,22C10,18 4,16 8,12C4,8 10,6 12,2Z"/></svg>' 
     ];
 
     if (leafContainer) {
-        for (let i = 0; i < 24; i++) {
+        for (let i = 0; i < 26; i++) {
             const element = document.createElement('div');
             element.className = 'particle-flower';
             const size = 12 + Math.random() * 16;
@@ -86,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (distance < 0) {
             clearInterval(countdownFunction);
-            document.getElementById("countdown").innerHTML = "<h4 style='font-family:var(--font-subheading); color:var(--color-theme-emerald); font-size:1.1rem; width:100%; text-align:center;'>Acara Pernikahan Telah Berlangsung</h4>";
+            document.getElementById("countdown").innerHTML = "<h4 style='font-family:var(--font-subheading); color:var(--color-gold-light); font-size:1.1rem; width:100%; text-align:center;'>Acara Pernikahan Telah Berlangsung</h4>";
             return;
         }
 
@@ -116,7 +115,7 @@ document.addEventListener('DOMContentLoaded', function() {
         observer.observe(section);
     });
 
-    // --- Sistem Buku Tamu Baru (Bersih dari data lama) ---
+    // --- Sistem Buku Tamu Baru ---
     const rsvpForm = document.getElementById('rsvp-form');
     const wishesList = document.getElementById('wishes-list');
     const wishesLoading = document.getElementById('wishes-loading');
@@ -126,9 +125,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!wishesList) return;
         wishesList.innerHTML = '';
 
-        // Jika menggunakan Google Apps Script baru
         if (NEW_SCRIPT_URL !== "") {
-            wishesList.innerHTML = '<div class="loading-spinner">Memuat ucapan...</div>';
+            wishesList.innerHTML = '<div class="loading-spinner" style="text-align:center; color:var(--color-gold-light); font-size:0.85rem; padding:15px;">Memuat ucapan...</div>';
             try {
                 const response = await fetch(NEW_SCRIPT_URL);
                 const data = await response.json();
@@ -139,12 +137,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 data.forEach(item => renderWishCard(item));
             } catch (error) {
-                wishesList.innerHTML = '<div style="text-align:center; color:#c5221f; font-size:0.85rem;">Gagal memuat ucapan.</div>';
+                wishesList.innerHTML = '<div style="text-align:center; color:#f28b82; font-size:0.85rem;">Gagal memuat ucapan.</div>';
             }
             return;
         }
 
-        // Menggunakan penyimpanan lokal baru (localStorage)
         const savedWishes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
         if (savedWishes.length === 0) {
             wishesList.innerHTML = '<div style="text-align:center; color:var(--color-text-muted); font-size:0.85rem; padding:20px;">Belum ada ucapan. Jadilah yang pertama memberikan doa restu!</div>';
@@ -211,7 +208,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                         body: payload.toString()
                     });
-                    showToast('Ucapan berhasil dikirim!');
+                    showToast('Terima kasih! Ucapan dan doa restu Anda telah terkirim.');
                     rsvpForm.reset();
                     setTimeout(loadWishes, 1000);
                 } catch (error) {
@@ -221,9 +218,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (wishesLoading) wishesLoading.style.display = 'none';
                 }
             } else {
-                // Simpan ke daftar ucapan baru secara instan
                 const existingWishes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-                existingWishes.unshift(newWish); // Ucapan terbaru muncul paling atas
+                existingWishes.unshift(newWish);
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(existingWishes));
 
                 showToast('Terima kasih! Ucapan dan doa restu Anda telah terkirim.');
@@ -245,7 +241,7 @@ document.addEventListener('DOMContentLoaded', function() {
     function showToast(message, type = 'success') {
         clearTimeout(toastTimer);
         toast.textContent = message;
-        toast.style.borderColor = type === 'error' ? '#c5221f' : 'rgba(10, 92, 54, 0.4)';
+        toast.style.borderColor = type === 'error' ? '#f28b82' : '#d4af37';
         toast.classList.add('show');
         toastTimer = setTimeout(() => { toast.classList.remove('show'); }, 3000);
     }
