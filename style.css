@@ -81,7 +81,7 @@ body {
     height: auto !important;
 }
 
-/* --- Cover / Hero (Emerald Gelap + Emas) --- */
+/* --- Cover / Hero (Foto Jernih + Gradasi Lembut di Bawah) --- */
 #cover-page {
     background-image: url('photo/foto1.jpeg');
     position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
@@ -92,7 +92,12 @@ body {
 }
 .hero-overlay {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    background: linear-gradient(to bottom, rgba(3, 41, 25, 0.72) 0%, rgba(6, 68, 41, 0.85) 100%);
+    background: linear-gradient(
+        to bottom, 
+        rgba(3, 41, 25, 0.22) 0%, 
+        rgba(3, 41, 25, 0.42) 50%, 
+        rgba(3, 41, 25, 0.78) 100%
+    );
     z-index: 1;
 }
 .hero-content-fluid {
@@ -102,11 +107,11 @@ body {
 
 .style-gold-contrast {
     color: var(--color-gold-light) !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6) !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75) !important;
 }
 .style-light-contrast {
     color: var(--color-text-light) !important;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6) !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75) !important;
 }
 
 .hero-subtext {
@@ -115,19 +120,22 @@ body {
 }
 .hero-names-wrapper {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    margin: 20px 0;
+    margin: 18px 0;
 }
 .hero-name-line {
+    display: block;
     font-family: var(--font-heading); font-size: clamp(4.2rem, 14vw, 6.5rem); 
-    font-weight: normal; line-height: 0.95;
-    background: linear-gradient(135deg, #f6e7c1 0%, #d4af37 50%, #f3d98b 100%);
+    font-weight: normal; line-height: 1.02;
+    background: linear-gradient(135deg, #fff6db 0%, #e5c158 50%, #f7e3a1 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.45));
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.65));
 }
 .hero-ampersand {
+    display: block;
     font-family: var(--font-subheading); font-size: 2.2rem; font-style: italic;
-    color: var(--color-gold); margin: 8px 0; font-weight: 400;
+    color: var(--color-gold-light); margin: 6px 0; font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 .hero-date-text {
     font-family: var(--font-subheading); font-size: 1.4rem; font-weight: 600;
@@ -140,7 +148,7 @@ body {
 #guest-name-display { 
     font-family: var(--font-subheading); font-weight: 700; font-size: 1.8rem; 
     margin: 5px 0 35px 0; color: var(--color-gold-light); letter-spacing: 0.5px; 
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 
 #open-invitation-btn {
@@ -148,7 +156,7 @@ body {
     color: #032919; border: 1px solid #f6e7c1; padding: 16px 42px; border-radius: 50px; cursor: pointer;
     font-family: var(--font-body); font-weight: 600; font-size: 0.85rem; letter-spacing: 2px; 
     text-transform: uppercase; transition: var(--transition-smooth);
-    animation: pulseGold 2.5s infinite; box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4);
+    animation: pulseGold 2.5s infinite; box-shadow: 0 6px 25px rgba(212, 175, 55, 0.45);
 }
 #open-invitation-btn:hover {
     filter: brightness(1.08);
@@ -229,10 +237,23 @@ body {
     border: 2px solid var(--color-gold-light);
 }
 .couple-names { 
-    font-family: var(--font-heading); font-size: clamp(3.8rem, 13vw, 5rem); 
-    margin: 15px 0; font-weight: normal;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-heading); 
+    font-size: clamp(3.6rem, 12vw, 4.8rem); 
+    line-height: 1.05;
+    margin: 15px 0; 
+    font-weight: normal;
     background: linear-gradient(135deg, #f6e7c1 0%, #d4af37 50%, #f3d98b 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent;
+}
+.couple-names .inner-ampersand {
+    font-family: var(--font-subheading);
+    font-size: 2rem;
+    font-style: italic;
+    margin: 4px 0;
 }
 .invitation-text { font-size: 0.88rem; padding: 0 25px; line-height: 1.85; color: var(--color-text-light); font-weight: 300; }
 
