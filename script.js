@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
     // === CONFIG: Penyimpanan Buku Tamu Baru (Samra & Dicky) ===
-    // Tempel URL Web App baru dari Google Apps Script Anda di bawah ini:
     const NEW_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby5liz1QGpdSJ1ONzwhwj7wt-SuRJKWlD-vEP0KTtzDY8m0zKBWE2OH0yZDztTIaZYn/exec"; 
     const STORAGE_KEY = "samra_dicky_wishes_2027";
 
