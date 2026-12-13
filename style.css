@@ -222,7 +222,7 @@ body {
 .quran-section .translation { font-family: var(--font-subheading); font-size: 1.05rem; font-style: italic; color: var(--color-text-muted); line-height: 1.75; max-width: 540px; margin: 0 auto; }
 .quran-section .surah { font-size: 0.78rem; font-weight: 600; color: var(--color-theme-emerald); letter-spacing: 2px; text-transform: uppercase; margin-top: 15px; }
 
-/* --- SECTION MEMPELAI ARCHITECTURE --- */
+/* --- SECTION MEMPELAI ARCHITECTURE (Sejajar & Tinggi Sama) --- */
 .mempelai-section {
     padding: 65px 35px;
     border-top: 1px solid rgba(10, 92, 54, 0.15);
@@ -261,7 +261,7 @@ body {
 .mempelai-container {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
     gap: 20px;
     max-width: 620px;
     margin: 0 auto 40px auto;
@@ -270,6 +270,10 @@ body {
 }
 .mempelai-card {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
     background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -282,6 +286,9 @@ body {
                 box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
                 background-color 0.5s ease;
 }
+.mempelai-info-top {
+    width: 100%;
+}
 .mempelai-card:hover {
     transform: translateY(-6px);
     box-shadow: var(--shadow-medium);
@@ -289,18 +296,21 @@ body {
 }
 
 .mempelai-divider-ampersand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-family: var(--font-heading);
     font-size: 3rem;
     color: var(--color-theme-emerald);
     opacity: 0.7;
     user-select: none;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 .mempelai-photo-wrapper {
     width: 100%;
-    max-width: 230px;
-    margin: 0 auto 22px auto;
+    max-width: 220px;
+    margin: 0 auto 20px auto;
     overflow: hidden;
     border-radius: 20px;
     border: 1px solid rgba(10, 92, 54, 0.3);
@@ -318,7 +328,8 @@ body {
 }
 .mempelai-name {
     font-family: var(--font-heading);
-    font-size: clamp(2.3rem, 6vw, 2.8rem);
+    font-size: clamp(2rem, 4.8vw, 2.45rem);
+    line-height: 1.2;
     font-weight: normal;
     margin: 0 0 10px 0;
     background: linear-gradient(135deg, #064226 0%, #0a5c36 50%, #16804f 100%);
