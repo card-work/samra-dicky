@@ -81,7 +81,7 @@ body {
     height: auto !important;
 }
 
-/* --- Cover / Hero (Foto Jernih & Kepala Tidak Terpotong) --- */
+/* --- Cover / Hero (Foto Jernih, Kepala Utuh & Teks Tajam) --- */
 #cover-page {
     background-image: url('photo/foto1.jpeg');
     position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
@@ -95,9 +95,9 @@ body {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
     background: linear-gradient(
         to bottom, 
-        rgba(0, 0, 0, 0.12) 0%, 
-        rgba(0, 0, 0, 0.22) 45%, 
-        rgba(3, 41, 25, 0.85) 100%
+        rgba(3, 41, 25, 0.42) 0%, 
+        rgba(3, 41, 25, 0.50) 50%, 
+        rgba(3, 41, 25, 0.88) 100%
     );
     z-index: 1;
 }
@@ -116,39 +116,48 @@ body {
 }
 
 .hero-subtext {
-    font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; margin-bottom: 15px; 
+    font-family: var(--font-body); font-size: 0.9rem; font-weight: 500; margin-bottom: 10px; 
     letter-spacing: 5px; text-transform: uppercase;
 }
 .hero-names-wrapper {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    margin: 18px 0;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center;
+    margin: 10px 0 14px 0;
 }
 .hero-name-line {
     display: block;
-    font-family: var(--font-heading); font-size: clamp(4.2rem, 14vw, 6.5rem); 
-    font-weight: normal; line-height: 1.02;
-    background: linear-gradient(135deg, #fff6db 0%, #e5c158 50%, #f7e3a1 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.75));
+    font-family: var(--font-heading); 
+    font-size: clamp(4.2rem, 14vw, 6.2rem); 
+    font-weight: normal; 
+    line-height: 1.32;
+    padding: 4px 12px 0 12px;
+    color: #f6e7c1;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85), 0 0 22px rgba(212, 175, 55, 0.45);
 }
 .hero-ampersand {
     display: block;
-    font-family: var(--font-subheading); font-size: 2.2rem; font-style: italic;
-    color: var(--color-gold-light); margin: 6px 0; font-weight: 400;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+    font-family: var(--font-subheading); 
+    font-size: 2.1rem; 
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--color-gold); 
+    margin: -4px 0; 
+    font-weight: 600;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
 .hero-date-text {
     font-family: var(--font-subheading); font-size: 1.4rem; font-weight: 600;
-    margin: 15px 0 30px 0; letter-spacing: 2px;
+    margin: 12px 0 25px 0; letter-spacing: 2px;
 }
 .hero-content-fluid .yth-text { 
     font-family: var(--font-subheading); font-size: 1.15rem; font-style: italic; 
-    margin-top: 25px;
+    margin-top: 20px;
 }
 #guest-name-display { 
     font-family: var(--font-subheading); font-weight: 700; font-size: 1.8rem; 
-    margin: 5px 0 35px 0; color: var(--color-gold-light); letter-spacing: 0.5px; 
+    margin: 5px 0 30px 0; color: var(--color-gold-light); letter-spacing: 0.5px; 
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
 }
 
@@ -222,8 +231,10 @@ body {
     font-family: var(--font-heading); font-weight: normal; 
     margin-bottom: 12px; 
     font-size: clamp(2.8rem, 8vw, 3.6rem);
-    background: linear-gradient(135deg, #f6e7c1 0%, #d4af37 50%, #f3d98b 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.3;
+    padding-top: 4px;
+    color: #f6e7c1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 .card-header { padding: 70px 30px 45px 30px; z-index: 2; position: relative; }
 
@@ -238,21 +249,30 @@ body {
     border: 2px solid var(--color-gold-light);
 }
 .couple-names { 
-    display: block;
-    text-align: center;
-    font-family: var(--font-heading); 
-    font-size: clamp(3.6rem, 12vw, 4.8rem); 
-    line-height: 1.05;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     margin: 15px 0; 
     font-weight: normal;
-    background: linear-gradient(135deg, #f6e7c1 0%, #d4af37 50%, #f3d98b 100%);
-    -webkit-background-clip: text; 
-    -webkit-text-fill-color: transparent;
+}
+.couple-names .inner-name-line {
+    display: block;
+    font-family: var(--font-heading); 
+    font-size: clamp(3.6rem, 12vw, 4.8rem); 
+    line-height: 1.32;
+    padding: 4px 12px 0 12px;
+    color: #f6e7c1;
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55), 0 0 18px rgba(212, 175, 55, 0.35);
 }
 .couple-names .inner-ampersand {
+    display: block;
     font-family: var(--font-subheading);
     font-size: 2rem;
     font-style: italic;
+    line-height: 1.2;
+    color: var(--color-gold);
+    margin: -4px 0;
 }
 .invitation-text { font-size: 0.88rem; padding: 0 25px; line-height: 1.85; color: var(--color-text-light); font-weight: 300; }
 
@@ -283,9 +303,8 @@ body {
     font-weight: normal;
     margin-bottom: 20px;
     direction: rtl;
-    background: linear-gradient(135deg, #f6e7c1 0%, #d4af37 50%, #f3d98b 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--color-gold-light);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .mempelai-intro {
@@ -365,13 +384,13 @@ body {
 }
 .mempelai-name {
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 4.8vw, 2.45rem);
-    line-height: 1.2;
+    font-size: clamp(2.1rem, 4.8vw, 2.55rem);
+    line-height: 1.3;
+    padding-top: 4px;
     font-weight: normal;
     margin: 0 0 10px 0;
-    background: linear-gradient(135deg, #f6e7c1 0%, #d4af37 50%, #f3d98b 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #f6e7c1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 .mempelai-parent-title {
     font-family: var(--font-body);
@@ -636,8 +655,8 @@ body {
 
 .card-footer { 
     padding: 65px 20px; font-family: var(--font-heading); font-size: 3rem; z-index: 2; 
-    background: linear-gradient(135deg, #f6e7c1 0%, #d4af37 50%, #f3d98b 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    color: #f6e7c1;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 .floating-controls { position: fixed; bottom: 25px; right: 25px; z-index: 999; display: flex; flex-direction: column; gap: 12px; }
